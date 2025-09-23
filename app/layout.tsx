@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next"
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +29,69 @@ export default function RootLayout({
   return (
     <>
       <html lang="en" className="dark" suppressHydrationWarning>
-        <head />
+        <head>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: "Imad-Eddine Terraf",
+                url: "https://imad-dev.vercel.app",
+                image: "https://imad-dev.vercel.app/og-image.png",
+                sameAs: ["https://linkedin.com/in/imad-terraf", "https://github.com/imad-terraf"],
+                jobTitle: "Front-End React Developer",
+                worksFor: {
+                  "@type": "Organization",
+                  name: "Freelance",
+                },
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Algiers",
+                  addressCountry: "Algeria",
+                },
+                alumniOf: {
+                  "@type": "Organization",
+                  name: "University",
+                },
+                knowsAbout: [
+                  "React",
+                  "Next.js",
+                  "TypeScript",
+                  "JavaScript",
+                  "Three.js",
+                  "Tailwind CSS",
+                  "Web Development",
+                  "Frontend Development",
+                  "UI/UX Implementation",
+                ],
+                description:
+                  "Passionate front-end React developer specializing in modern web applications with React, Next.js, TypeScript, and 3D web experiences.",
+              }),
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "Imad-Eddine Terraf Portfolio",
+                url: "https://imad-dev.vercel.app",
+                description: "Portfolio website of Imad-Eddine Terraf, a front-end React developer from Algiers, Algeria",
+                author: {
+                  "@type": "Person",
+                  name: "Imad-Eddine Terraf",
+                },
+                inLanguage: "en-US",
+              }),
+            }}
+          />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <meta name="theme-color" content="#8b5cf6" />
+          <meta name="msapplication-TileColor" content="#8b5cf6" />
+        </head>
         <body>
           <ThemeProvider
             attribute="class"
@@ -34,7 +99,8 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            {children}
+            <Suspense fallback={null}>{children}</Suspense>
+            <Analytics />
           </ThemeProvider>
         </body>
       </html>
